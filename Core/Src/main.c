@@ -93,6 +93,10 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 	{
 		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); //blinky is toggled at ADC sampling rate set by tim2 = 10Hz
 	}
+	else
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+	}
 
 }
 
