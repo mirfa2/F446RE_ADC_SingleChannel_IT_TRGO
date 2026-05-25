@@ -388,12 +388,13 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
  8000542:	4b08      	ldr	r3, [pc, #32]	@ (8000564 <HAL_ADC_ConvCpltCallback+0x34>)
  8000544:	801a      	strh	r2, [r3, #0]
 
-	//control the blinky toggling using the ADC value, here voltage divider junction voltage
-	if(ADC_VAL >= 2048)
+	//control the blinky using the ADC value, here voltage divider junction voltage to the Fotoresistor
+	//only blinky when its dark! voltage lower when less light on fotoresistor cause higer impedance
+	if(ADC_VAL <= 2048)
  8000546:	4b07      	ldr	r3, [pc, #28]	@ (8000564 <HAL_ADC_ConvCpltCallback+0x34>)
  8000548:	881b      	ldrh	r3, [r3, #0]
  800054a:	f5b3 6f00 	cmp.w	r3, #2048	@ 0x800
- 800054e:	d303      	bcc.n	8000558 <HAL_ADC_ConvCpltCallback+0x28>
+ 800054e:	d803      	bhi.n	8000558 <HAL_ADC_ConvCpltCallback+0x28>
 	{
 		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); //using timer and ADC for blinky!
  8000550:	2120      	movs	r1, #32

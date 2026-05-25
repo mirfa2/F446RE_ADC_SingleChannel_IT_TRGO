@@ -87,10 +87,11 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
 	ADC_VAL = HAL_ADC_GetValue(&hadc1);	//needa use getvalue because using interrupt
 
-	//control the blinky toggling using the ADC value, here voltage divider junction voltage
-	if(ADC_VAL >= 2048)
+	//control the blinky using the ADC value, here voltage divider junction voltage to the Fotoresistor
+	//only blinky when its dark! voltage lower when less light on fotoresistor cause higer impedance
+	if(ADC_VAL <= 2048)
 	{
-		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); //using timer and ADC for blinky!
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); //blinky is toggled at ADC sampling rate set by tim2 = 10Hz
 	}
 
 }
